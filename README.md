@@ -59,6 +59,10 @@ python -m unittest discover -s tests -v
 
 The 16 local unit tests include all 27 label combinations, invalid schemas, independent validator disagreement, authorization, replay/reversed order, stale revisions, timestamp/checksum fields, immutable snapshots and dispute/resubmission. Tests use a mock runtime to verify logic, not live GenVM execution or actual model accuracy. GitHub Actions runs the same checks.
 
+## Verified Clarke testnet deployment
+
+[Explorer contract](https://scan.clarke.genlayer.com/address/0xb1b762035164e6f22c3b88Adc1dFE780CE03e155) · [Deployment transaction](https://scan.clarke.genlayer.com/tx/0x28ede2f046b48c6116cdaa1918adb128e74b65cda5096dcf72122a2ba4747a60). Deployment reached ACCEPTED, and a live initial-state read succeeded on December 18, 2026. Finality and live semantic comparison have not yet been verified. The contract uses the GenVM v0.4 runner.
+
 ## Deploy in GenLayer Studio
 
 See [deployment and smoke test](docs/STUDIO.md) for the built-in Studio account workflow and [synthetic report fixtures](examples/reports.json). No external browser wallet is needed.
