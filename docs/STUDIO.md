@@ -1,22 +1,31 @@
 # Studio deployment and smoke test
 
-Target: stable hosted [GenLayer Studio](https://studio.genlayer.com/) (Studionet).
-Use its built-in test account; do not connect an external wallet or share private keys.
+## Verified deployment — Clarke testnet
 
-1. In Contracts, add a new file or import `contracts/finding_match.py` in the editor.
-2. Open Run and Debug. Supply constructor parameter `program`: `FindingMatch Synthetic Demo`.
-3. Deploy with the active Studio account. Inspect transaction status and execution outcome: only a successful finalized deployment is evidence of deployment.
-4. Run `get_program()` and confirm program, policy and counters are correct.
-5. Call `register_report` twice with the first two fixture records in `examples/reports.json`.
-6. Call `compare_reports(1, 1, 2, 1)`. Read `get_finding(1)` and `get_pair_status(1, 2)`. Expect DUPLICATE_FINDING if all three axes reach consensus; actual model responses may differ. Do not claim success without inspecting execution.
-7. Register the third fixture and compare reports 1 and 3 (revision 1). Expect UNIQUE_FINDING on all DISTINCT axes.
-8. Dispute the latest result for reports 1/2 with an approved redacted reason; read status. Append changed evidence to report 2 using `revise_report(2, 1, ...)`, then compare `(1, 1, 2, 2)`. Check that the original finding remains readable and the new one references it.
-9. Save the successful transaction hash, actual deployed contract address, chain ID, exact Git commit SHA and Explorer contract URL. Do not fabricate a receipt or substitute a transaction link for a required contract link.
+- Network: GenLayer Clarke testnet (chain ID 4221)
+- Deployment transaction: [0x28ede2f046b48c6116cdaa1918adb128e74b65cda5096dcf72122a2ba4747a60](https://scan.clarke.genlayer.com/tx/0x28ede2f046b48c6116cdaa1918adb128e74b65cda5096dcf72122a2ba4747a60)
+- Explorer contract: [0xb1b762035164e6f22c3b88Adc1dFE780CE03e155](https://scan.clarke.genlayer.com/address/0xb1b762035164e6f22c3b88Adc1dFE780CE03e155)
+- Creation observed: Dec 18, 2026, 09:05:48 (Asia/Colombo)
+- Status observed: DECIDED / ACCEPTED; finalization was not yet verified.
+- Source and unit tests: [82a9ecb023589e62fc14bbddb7848cb6189c9df4](https://github.com/amzar1st/FindingMatch-Duplicate-Security-Report-Verifier/tree/82a9ecb023589e62fc14bbddb7848cb6189c9df4)
+- Exact deployed source SHA-256: `87953d369a7589ff48a0080e7494fb418d334bd2a64f1e009935de67bca1d9ba`
+- Constructor program: `FindingMatch Synthetic Demo`
+- Deployed through Studio's active built-in test account (no external wallet).
+- Explorer recognized the address as a CONTRACT, with the corresponding accepted deployment transaction.
+- A live `get_program()` read in Accepted state returned program `FindingMatch Synthetic Demo`, policy `finding-match/v1`, report_count 0, and finding_count 0.
+- Python compilation and 16 local mock-runtime tests passed on the migrated source. Live comparison consensus and full dispute lifecycle have not yet been exercised.
 
-The demo uses synthetic descriptions only. The example commitment values are SHA-256 digests of the fixture descriptions, not private report authentication.
+The legacy runner was rejected by Clarke's schema endpoint (`invalid_contract runner malformed`). The GenVM v0.4 migration uses the documented runner hash, `gl.contract.Contract`, `genlayer.types` and `genlayer.storage` imports, and plain integer values for annotated sized types. The migrated schema loaded and deployment was accepted. The earlier Studionet attempt was also blocked by unavailable validators and HTTP 429.
 
-## Deployment record
+## Reproduce
 
-**Attempted 2026-12-18:** the exact published source was imported into hosted Studio using its active built-in account (no external wallet). Studionet showed zero validators and disabled deployment; switching to Clarke testnet showed a built-in account with test GEN, but Studio reported `Could not load contract schema.` The Studio API returned HTTP 429 during the attempt. A reload did not resolve schema loading. No deployment transaction was submitted. No contract address, receipt, or Explorer URL is available yet.
+1. In [GenLayer Studio](https://studio.genlayer.com/), select Clarke testnet and use the built-in test account; no external wallet or private key is required.
+2. Import `contracts/finding_match.py` from the source snapshot linked above.
+3. Open Run and Debug, set the constructor argument to `FindingMatch Synthetic Demo`, and deploy.
+4. Inspect the resulting execution and verify the contract address on Explorer.
+5. Call `get_program()` to check initial state.
+6. Register synthetic fixtures from `examples/reports.json`; compare both current versions with `compare_reports(1, 1, 2, 1)`. Results depend on actual model consensus.
+7. Use `get_finding(1)` and `get_pair_status(1, 2)` to inspect the evidence vector, version snapshots and outcome.
+8. Test dispute and resubmission with changed redacted evidence; compare updated revisions and confirm immutable prior history.
 
-Source reviewed/imported: [`c5172afafa466a24bae4abcda4e751d6b67b3c50`](https://github.com/amzar1st/FindingMatch-Duplicate-Security-Report-Verifier/commit/c5172afafa466a24bae4abcda4e751d6b67b3c50). Local compilation and 16 mock-runtime tests passed before publication. Retry deployment when the Studio RPC and schema service are operational; use normal full-consensus mode.
+Only use synthetic, public or approved redacted descriptions. The fixture commitments are hashes of synthetic descriptions, not authenticated private evidence. Deployment alone is not a demonstration of live semantic classification.
