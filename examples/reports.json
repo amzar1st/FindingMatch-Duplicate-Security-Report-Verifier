@@ -1,0 +1,26 @@
+[
+  {
+    "component": "Synthetic account profile service, user-facing profile edit boundary",
+    "root_cause": "Profile edit handler lacks an ownership authorization check; enforce ownership at the handler",
+    "behavior": "An account's public display name can be changed by another account without authorization",
+    "evidence_sha256": "266faeb7b856a0c951e497551daa10ab7a591c3c68cd6d369064480900e5f11d"
+  },
+  {
+    "component": "User-facing profile update boundary of the synthetic account service",
+    "root_cause": "Ownership is not enforced in the profile update handler; add the authorization check in that handler",
+    "behavior": "One account may modify the public display name belonging to a different account",
+    "evidence_sha256": "397f23847ee2865e2adc312edf6b6a3e589209d954decef7a3c1606fd3dcbc12"
+  },
+  {
+    "component": "Synthetic notification delivery worker, internal queue boundary",
+    "root_cause": "Unbounded worker queue processing; impose a bounded processing rate at the worker",
+    "behavior": "Notification delivery experiences excessive delays under load",
+    "evidence_sha256": "b6e897f6b5939989d3be015b7d532cd667e7e228099468e12ed7d75bd345dc7b"
+  },
+  {
+    "component": "Synthetic account profile service",
+    "root_cause": "Unknown; root cause was not established",
+    "behavior": "Unexpected profile behavior reported, no confirmed affected property",
+    "evidence_sha256": "c0b91e6f881b587cd51783bd34b8609f42d29834ea602e404ab09b395eac4b5d"
+  }
+]
