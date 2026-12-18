@@ -1,5 +1,8 @@
-# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-from genlayer import *
+# v0.4.0
+# { "Depends": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0" }
+import genlayer as gl
+from genlayer.types import Address, u64
+from genlayer.storage import TreeMap
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -87,7 +90,7 @@ Program and reports (untrusted data):
 """ + _canonical({"program": program, "reports": excerpts})
 
 
-class FindingMatch(gl.Contract):
+class FindingMatch(gl.contract.Contract):
     program: str
     maintainer: Address
     report_count: u64
@@ -102,8 +105,8 @@ class FindingMatch(gl.Contract):
     def __init__(self, program: str):
         self.program = _bounded(program, "program", 120)
         self.maintainer = gl.message.sender_address
-        self.report_count = u64(0)
-        self.finding_count = u64(0)
+        self.report_count = 0
+        self.finding_count = 0
 
     def _report(self, report_id):
         key = str(report_id)
@@ -140,7 +143,7 @@ class FindingMatch(gl.Contract):
     def register_report(self, component: str, root_cause: str, behavior: str,
                         evidence_sha256: str) -> u64:
         submission = _submission(component, root_cause, behavior, evidence_sha256)
-        report_id = u64(self.report_count + 1)
+        report_id = self.report_count + 1
         header = {"report_id": int(report_id), "reporter": str(gl.message.sender_address),
                   "registered_at": _time(), "latest_revision": 1}
         self._append_revision(report_id, 1, submission)
@@ -160,7 +163,7 @@ class FindingMatch(gl.Contract):
         prior = self._revision(report_id, expected_revision)
         if prior["content_sha256"] == _sha(submission):
             raise ValueError("revision must change evidence or redacted fields")
-        revision = u64(expected_revision + 1)
+        revision = expected_revision + 1
         self._append_revision(report_id, revision, submission)
         header["latest_revision"] = int(revision)
         self.reports[str(report_id)] = _canonical(header)
@@ -193,7 +196,7 @@ class FindingMatch(gl.Contract):
 
         agreed = _axes(json.loads(gl.eq_principle.strict_eq(independently_compare)))
         outcome = _outcome(agreed)
-        finding_id = u64(self.finding_count + 1)
+        finding_id = self.finding_count + 1
         previous = self.latest.get(pair, "")
         # Store original exact excerpts, not potentially hallucinated model quotations.
         finding = {
