@@ -37,18 +37,22 @@ class MockConsensus:
 
 consensus = MockConsensus()
 gl = types.SimpleNamespace(
-    Contract=MockContract,
+    contract=types.SimpleNamespace(Contract=MockContract),
     public=types.SimpleNamespace(write=lambda f: f, view=lambda f: f),
     message=types.SimpleNamespace(sender_address="maintainer"),
     nondet=consensus,
     eq_principle=consensus,
 )
 mock_module = types.ModuleType("genlayer")
-mock_module.gl = gl
-mock_module.TreeMap = dict
-mock_module.Address = str
-mock_module.u64 = int
+mock_module.__dict__.update(vars(gl))
+mock_types = types.ModuleType("genlayer.types")
+mock_types.Address = str
+mock_types.u64 = int
+mock_storage = types.ModuleType("genlayer.storage")
+mock_storage.TreeMap = dict
 sys.modules["genlayer"] = mock_module
+sys.modules["genlayer.types"] = mock_types
+sys.modules["genlayer.storage"] = mock_storage
 spec = importlib.util.spec_from_file_location(
     "finding_match", Path(__file__).resolve().parents[1] / "contracts" / "finding_match.py"
 )
