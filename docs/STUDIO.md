@@ -17,4 +17,6 @@ The demo uses synthetic descriptions only. The example commitment values are SHA
 
 ## Deployment record
 
-No live deployment is claimed here until a successful execution and actual contract address have been independently observed.
+**Attempted 2026-12-18:** the exact published source was imported into hosted Studio using its active built-in account (no external wallet). Studionet showed zero validators and disabled deployment; switching to Clarke testnet showed a built-in account with test GEN, but Studio reported `Could not load contract schema.` The Studio API returned HTTP 429 during the attempt. A reload did not resolve schema loading. No deployment transaction was submitted. No contract address, receipt, or Explorer URL is available yet.
+
+Source reviewed/imported: [`c5172afafa466a24bae4abcda4e751d6b67b3c50`](https://github.com/amzar1st/FindingMatch-Duplicate-Security-Report-Verifier/commit/c5172afafa466a24bae4abcda4e751d6b67b3c50). Local compilation and 16 mock-runtime tests passed before publication. Retry deployment when the Studio RPC and schema service are operational; use normal full-consensus mode.
