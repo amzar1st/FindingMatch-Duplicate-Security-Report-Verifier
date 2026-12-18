@@ -1,5 +1,17 @@
 # Studio deployment and smoke test
 
+## Verified Studionet deployment (Portal evidence)
+
+- Network: hosted GenLayer Studio / Studionet, chain ID 61999 (simulator; not Clarke testnet or mainnet).
+- Contract: [0xe7590Fd60FD0E33722047dd287f9bE6692f06324](https://explorer-studio.genlayer.com/address/0xe7590Fd60FD0E33722047dd287f9bE6692f06324)
+- Transaction: [0x05dec12e13e57f32c7f249f15e3640d8bb8d78afa1c3ad4bbd8c9364aa97d792](https://explorer-studio.genlayer.com/tx/0x05dec12e13e57f32c7f249f15e3640d8bb8d78afa1c3ad4bbd8c9364aa97d792)
+- Created December 18, 2026, 09:16:26 Asia/Colombo; finalized 09:16:59.
+- Receipt: **FINALIZED**, GenVM **SUCCESS**, consensus **Accepted**, Normal mode, five initial validators.
+- Constructor: `FindingMatch Synthetic Demo`; same v0.4 source snapshot [82a9ecb023589e62fc14bbddb7848cb6189c9df4](https://github.com/amzar1st/FindingMatch-Duplicate-Security-Report-Verifier/tree/82a9ecb023589e62fc14bbddb7848cb6189c9df4).
+- Deployment source SHA-256: `87953d369a7589ff48a0080e7494fb418d334bd2a64f1e009935de67bca1d9ba`.
+- Deployed using Studio's built-in account without external wallet; Explorer contract page and execution receipt verified.
+- This is a separate deployment to provide a genuine legacy-format Explorer link after the Portal rejected the Clarke domain. Live semantic comparison and full dispute lifecycle remain unverified.
+
 ## Verified deployment — Clarke testnet
 
 - Network: GenLayer Clarke testnet (chain ID 4221)
